@@ -1,11 +1,26 @@
-import { Component } from '@angular/core';
-
+import { Component, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+   
 @Component({
   selector: 'app-vacancydetaildialogcomponent',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './vacancydetaildialogcomponent.html',
-  styleUrl: './vacancydetaildialogcomponent.css',
 })
 export class Vacancydetaildialogcomponent {
 
+  constructor(
+    private dialogRef: MatDialogRef<Vacancydetaildialogcomponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any
+  ) {}
+
+  close() {
+    this.dialogRef.close();
+  }
+
+  save() {
+    this.dialogRef.close(this.data); // Envía datos actualizados
+  }
 }
